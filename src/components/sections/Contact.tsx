@@ -1,0 +1,207 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiTwitter } from "react-icons/fi";
+import type { ComponentType } from "react";
+import { portfolio } from "@/config/portfolio";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FormField } from "@/components/ui/FormField";
+import { slideLeft, slideRight, viewport } from "@/lib/animations";
+
+type Status = "idle" | "loading" | "success" | "error";
+
+interface ContactItem {
+  Icon: ComponentType<{ size?: number }>;
+  label: string;
+  value: string;
+  href: string | null;
+}
+
+export function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { personal, socials, contact, sections } = portfolio;
+
+  const contactItems: ContactItem[] = [
+    {
+      Icon: FiMail,
+      label: "Email",
+      value: personal.email,
+      href: `mailto:${personal.email}`,
+    },
+    ...(socials.github
+      ? [{ Icon: FiGithub, label: "GitHub", value: socials.github.replace(/^https?:\/\//, ""), href: socials.github }]
+      : []),
+    ...(socials.linkedin
+      ? [{ Icon: FiLinkedin, label: "LinkedIn", value: socials.linkedin.replace(/^https?:\/\//, ""), href: socials.linkedin }]
+      : []),
+    ...(socials.twitter
+      ? [{ Icon: FiTwitter, label: "Twitter / X", value: socials.twitter.replace(/^https?:\/\//, ""), href: socials.twitter }]
+      : []),
+    { Icon: FiMapPin, label: "Location", value: personal.location, href: null },
+  ];
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    const errs: Record<string, string> = {};
+    if (!name) errs.name = "Please enter your name";
+    if (!email) errs.email = "Please enter your email";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      errs.email = "That doesn't look like a valid email";
+    if (!message || message.length < 10)
+      errs.message = "Message should be at least 10 characters";
+
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+
+    setStatus("loading");
+    try {
+      if (contact.formEndpoint) {
+        const res = await fetch(contact.formEndpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+        });
+        if (!res.ok) throw new Error("Failed");
+      } else {
+        await new Promise((r) => setTimeout(r, 900));
+      }
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <section id="contact" className="relative px-6 py-32 lg:px-10">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          eyebrow={sections.contact.eyebrow}
+          title={sections.contact.title}
+          description={sections.contact.description}
+        />
+
+        <div className="grid gap-8 lg:grid-cols-5">
+          <motion.div
+            variants={slideLeft}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewport}
+            className="lg:col-span-2"
+          >
+            <div className="rounded-3xl p-8 glass-card">
+              <h3 className="font-display text-sm uppercase tracking-[0.25em] text-accent">
+                {sections.contact.reachMeLabel}
+              </h3>
+              <ul className="mt-8 space-y-5">
+                {contactItems.map(({ Icon, label, value, href }) => {
+                  const inner = (
+                    <div className="flex items-start gap-4">
+                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-card text-accent">
+                        <Icon size={16} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                          {label}
+                        </div>
+                        <div className="mt-0.5 truncate text-sm text-foreground">{value}</div>
+                      </div>
+                    </div>
+                  );
+                  return (
+                    <li key={label}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith("http") ? "_blank" : undefined}
+                          rel="noopener noreferrer"
+                          className="block rounded-xl transition-colors hover:bg-secondary/60"
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        inner
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.form
+            onSubmit={handleSubmit}
+            noValidate
+            variants={slideRight}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewport}
+            className="rounded-3xl p-8 glass-card lg:col-span-3"
+          >
+            <div className="space-y-5">
+              <FormField label="Full Name" name="name" error={errors.name}>
+                <input
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  className="input"
+                  placeholder="Ada Lovelace"
+                />
+              </FormField>
+              <FormField label="Email Address" name="email" error={errors.email}>
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  className="input"
+                  placeholder="you@domain.com"
+                />
+              </FormField>
+              <FormField label="Message" name="message" error={errors.message}>
+                <textarea
+                  name="message"
+                  rows={5}
+                  className="input resize-none"
+                  placeholder="Tell me about your project..."
+                />
+              </FormField>
+
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.01] disabled:opacity-70 sm:w-auto"
+                style={{ boxShadow: "var(--shadow-glow)" }}
+              >
+                {status === "loading" && (
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground" />
+                )}
+                {status === "loading" ? "Sending..." : "Send Message"}
+              </button>
+
+              {status === "success" && (
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-foreground"
+                >
+                  ✓ Message Sent — I'll get back to you shortly.
+                </motion.p>
+              )}
+              {status === "error" && (
+                <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
+                  Something went wrong. Please try again or email me directly.
+                </p>
+              )}
+            </div>
+          </motion.form>
+        </div>
+      </div>
+    </section>
+  );
+}
