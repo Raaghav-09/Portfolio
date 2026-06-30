@@ -41,7 +41,7 @@ export function Hero() {
             variants={slideUp}
             className="mt-8 font-display text-lg font-light text-muted-foreground sm:text-xl"
           >
-            I'm
+            Hey , I'm
           </motion.p>
 
           <motion.h1
