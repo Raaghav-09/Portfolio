@@ -47,7 +47,7 @@ export const portfolio = {
       handle: "_raaghav_09",
       url: "https://codeforces.com/profile/_raaghav_09",
       stats: {
-        currentRating: "1,643",
+        problemsSolved: "750+",
         maxRating: "1,643",
         rank: "Expert",
       },
