@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiTwitter } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
 import type { ComponentType } from "react";
 import { portfolio } from "@/config/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -33,9 +33,6 @@ export function Contact() {
       : []),
     ...(socials.linkedin
       ? [{ Icon: FiLinkedin, label: "LinkedIn", value: socials.linkedin.replace(/^https?:\/\//, ""), href: socials.linkedin }]
-      : []),
-    ...(socials.twitter
-      ? [{ Icon: FiTwitter, label: "Twitter / X", value: socials.twitter.replace(/^https?:\/\//, ""), href: socials.twitter }]
       : []),
     { Icon: FiMapPin, label: "Location", value: personal.location, href: null },
   ];
@@ -151,7 +148,7 @@ export function Contact() {
                   type="text"
                   autoComplete="name"
                   className="input"
-                  placeholder="Ada Lovelace"
+                  placeholder="Enter Name"
                 />
               </FormField>
               <FormField label="Email Address" name="email" error={errors.email}>
@@ -160,7 +157,7 @@ export function Contact() {
                   type="email"
                   autoComplete="email"
                   className="input"
-                  placeholder="you@domain.com"
+                  placeholder="Enter Email"
                 />
               </FormField>
               <FormField label="Message" name="message" error={errors.message}>
