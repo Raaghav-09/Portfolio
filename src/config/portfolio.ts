@@ -16,10 +16,10 @@ export const portfolio = {
       "Full Stack Developer",
     ],
     tagline:
-      "Final Year CSE Undergrad @NIT Raipur . Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
+      "Final Year CSE Undergrad @ NIT Raipur. Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
     email: "raghavmahajan.dev@gmail.com",
-    location: "Bengaluru, India",
-    resumeUrl: "https://example.com/resume.pdf",
+    location: "Raipur , India",
+    resumeUrl: "https://example.com/resume.pdf", // TODO: replace with your real resume link
     /** Text inside the availability badge in the Hero section */
     availabilityText: "Available for Full-Time Opportunities",
   },
@@ -40,7 +40,7 @@ export const portfolio = {
       stats: {
         problemsSolved: "1100+",
         contestRating: "2,149",
-        Badge : "Guardian",
+        badge: "Guardian",
       },
     },
     codeforces: {
@@ -56,8 +56,8 @@ export const portfolio = {
       handle: "peakyblinder3",
       url: "https://www.codechef.com/users/peakyblinder3",
       stats: {
-        rating: "1820",
-        stars: "4★",
+        rating: "1700",
+        stars: "3★",
         division: "Div 2",
       },
     },
@@ -66,28 +66,35 @@ export const portfolio = {
   // ── Projects ──────────────────────────────────────────────
   projects: [
     {
-      title: "TradeNexus",
-      description:
-        "A low-latency collaborative editing platform handling 10k concurrent sessions. Built on a custom CRDT engine with WebSocket fan-out and Redis-backed presence.",
-      techStack: ["TypeScript", "Node.js", "WebSockets", "Redis", "PostgreSQL"],
-      githubUrl: "https://github.com/Raaghav-09/TradeNexus",
-      liveUrl: "https://nimbus.example.com",
+      title: "Synapse",
+      description: "Ed-tech Platform",
+      techStack: ["Node.js", "Express.js", "React", "MongoDB", "Gemini API"],
+      githubUrl: "https://github.com/Raaghav-09/Synapse",
+      liveUrl: "", // TODO: previous value ("nimbus.example.com") didn't match this project — add the real deployed URL
     },
     {
-      title: "Synapse",
+      title: "Paracrypt",
       description:
-        "An event analytics pipeline ingesting 50M events/day. Stream processing with Kafka, columnar storage, and a fast dashboard with sub-second query times.",
-      techStack: ["Go", "Kafka", "ClickHouse", "React", "Docker"],
-      githubUrl: "https://github.com/Raaghav-09/Synapse",
+        "High-performance file encryption tool in C++17 that scans directories, processes files concurrently using a custom thread pool, and secures data with AES-256-GCM encryption and PBKDF2-HMAC-SHA256 key derivation.",
+      techStack: ["C++17", "OpenSSL 3", "Multithreading", "CMake"],
+      githubUrl: "https://github.com/Raaghav-09/ParaCrypt",
       liveUrl: "",
     },
     {
       title: "CF-Profiler",
       description:
-        "A toolkit for debugging distributed systems — visualizes traces, replays requests, and surfaces anomalies. Used internally to cut incident resolution time in half.",
-      techStack: ["React", "TypeScript", "Rust", "WASM", "OpenTelemetry"],
+        "Codeforces profile analyzer that visualizes rating trends, contest performance, and problem-solving statistics through an interactive dashboard.",
+      techStack: ["React", "Framer Motion", "TypeScript", "Tailwind CSS", "Codeforces API"],
       githubUrl: "https://github.com/Raaghav-09/CF-Profiler",
-      liveUrl: "https://atlas.example.com",
+      liveUrl: "https://cf-profiler.vercel.app/",
+    },
+    {
+      title: "Algozen",
+      description:
+        "Comprehensive CP & DSA progress tracker for managing topic-wise problem sheets, tracking solved problems, and monitoring learning progress.",
+      techStack: ["React", "TypeScript", "Tailwind CSS"],
+      githubUrl: "https://github.com/Raaghav-09/Algozen",
+      liveUrl: "https://algozencore.vercel.app/",
     },
   ],
 
@@ -109,16 +116,16 @@ export const portfolio = {
   about: {
     /** Each string is a separate paragraph */
     bio: [
-      "I'm a software engineer who loves the intersection of beautiful interfaces and the gritty backend systems that power them. Over the past five years I've shipped products at scale — payments, realtime collaboration, and developer tooling.",
-      "I'm equally at home writing competitive C++, optimizing a Postgres query, or polishing a hover animation. I believe the craft is in the details, and I obsess over them.",
-      "Outside of work I compete on Codeforces, write about systems design, and mentor engineers breaking into the industry.",
+      "I'm a final-year CSE undergrad at NIT Raipur and a CP enthusiast who loves untangling complex problems, from algorithmic challenges to the gritty backend systems that power real products. I've built full-stack projects spanning ed-tech, developer tooling, and systems programming.",
+      "I'm equally at home writing competitive C++, optimizing a MongoDB query, or polishing a hover animation. I believe the craft is in the details, and I obsess over them.",
+      "Outside of coursework I compete on Codeforces, LeetCode, and CodeChef, and enjoy building tools for the CP community.",
     ],
   },
 
   // ── Contact Form ─────────────────────────────────────────
   // Get a free endpoint at https://formspree.io — leave blank to simulate submissions in dev.
   contact: {
-    formEndpoint: "raghavmahajan.dev@gmail.com",
+    formEndpoint: "", // TODO: previous value was a plain email address, not a Formspree endpoint — add your https://formspree.io/f/xxxxxxx URL here
   },
 
   // ── Navigation ────────────────────────────────────────────
@@ -159,7 +166,7 @@ export const portfolio = {
       eyebrow: "Selected Work",
       title: "Projects I'm proud of",
       description:
-        "A small set of recent builds spanning realtime systems, data pipelines, and developer tooling.",
+        "A small set of recent builds spanning ed-tech, systems programming, and developer tooling.",
     },
     about: {
       eyebrow: "About",
