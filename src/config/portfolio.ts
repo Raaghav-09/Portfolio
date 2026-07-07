@@ -143,7 +143,7 @@ export const portfolio = {
     title: "Raghav Mahajan — Portfolio",
     description:
       "Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
-    siteUrl: "https://raghavmahajan.dev",
+    siteUrl: "https://drive.google.com/file/d/1hVS73iVN5qeGsS4Zc3VPFblTawCA_y1T/view?usp=sharing",
     /** Path to your Open Graph / social preview image */
     ogImage: "",
   },
