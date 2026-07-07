@@ -19,8 +19,8 @@ export const portfolio = {
       "Final Year CSE Undergrad @ NIT Raipur. Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
     email: "raghavmahajan.dev@gmail.com",
     location: "Raipur , India",
-    /** Served from /public — replace public/Raghav_Mahajan_Resume.pdf to update. An external URL (e.g. Google Drive) also works. */
-    resumeUrl: "/Raghav_Mahajan_Resume.pdf",
+    /** Any external link works (Google Drive, etc.) — for Drive, sharing must be "Anyone with the link". A file in /public (e.g. "/resume.pdf") also works. */
+    resumeUrl: "https://drive.google.com/drive/folders/15AqmOF-2V-zJCo2kegcr4P8Pnq7ZEVYp",
     /** Text inside the availability badge in the Hero section */
     availabilityText: "Available for Full-Time Opportunities",
   },

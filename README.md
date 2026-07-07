@@ -149,12 +149,15 @@ Leave `formEndpoint` blank (`""`) to simulate submissions locally (the form show
 
 ## Updating Your Resume
 
-The resume PDF is self-hosted from the `public/` folder, so the "Download Resume" / "Preview Resume" buttons never depend on Google Drive sharing permissions.
+**The resume link goes in one place: `personal.resumeUrl` in `src/config/portfolio.ts`.** Both the "Download Resume" button (Hero) and the "Preview Resume" button (About) read from it.
 
-1. Replace `public/Raghav_Mahajan_Resume.pdf` with your new PDF (keep the same filename, or update `personal.resumeUrl` to match the new one).
-2. `personal.resumeUrl` in `portfolio.ts` points to it as `"/Raghav_Mahajan_Resume.pdf"`.
+It accepts any URL:
 
-An external link (e.g. a public Google Drive URL) also works in `resumeUrl`, but if you use Drive, make sure the file's sharing is set to **"Anyone with the link"**.
+- **Google Drive** (current setup): paste the share link, e.g. `https://drive.google.com/file/d/FILE_ID/view?usp=sharing`. The file's sharing **must** be set to "Anyone with the link" (right-click the file in Drive → Share → General access → *Anyone with the link*), otherwise visitors see a "Request access" page.
+- **Any other hosted link**: Dropbox, OneDrive, a personal site — anything that opens the PDF publicly.
+- **A local file** (optional alternative): drop the PDF into `public/` and set `resumeUrl: "/resume.pdf"`.
+
+To update your resume later, just replace the file on Drive (same file keeps the same link) or paste the new link into `resumeUrl`.
 
 ---
 
