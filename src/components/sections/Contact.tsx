@@ -21,12 +21,20 @@ export function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { personal, socials, contact, sections } = portfolio;
 
+  // A plain email address in the config is delivered through FormSubmit's AJAX API;
+  // a full URL (e.g. a Formspree endpoint) is used as-is.
+  const formEndpoint =
+    contact.formEndpoint && !contact.formEndpoint.startsWith("http")
+      ? `https://formsubmit.co/ajax/${contact.formEndpoint}`
+      : contact.formEndpoint;
+
   const contactItems: ContactItem[] = [
     {
       Icon: FiMail,
       label: "Email",
       value: personal.email,
-      href: `mailto:${personal.email}`,
+      // Gmail compose instead of mailto: — mailto silently does nothing when no desktop mail client is configured
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}`,
     },
     ...(socials.github
       ? [{ Icon: FiGithub, label: "GitHub", value: socials.github.replace(/^https?:\/\//, ""), href: socials.github }]
@@ -58,8 +66,9 @@ export function Contact() {
 
     setStatus("loading");
     try {
-      if (contact.formEndpoint) {
-        const res = await fetch(contact.formEndpoint, {
+      if (formEndpoint) {
+        data.append("_subject", `Portfolio contact from ${name}`);
+        const res = await fetch(formEndpoint, {
           method: "POST",
           headers: { Accept: "application/json" },
           body: data,

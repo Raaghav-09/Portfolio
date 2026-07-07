@@ -18,7 +18,7 @@ Open `src/config/portfolio.ts` and edit the values. Nothing else needs to change
 | Tagline / bio snippet | `personal.tagline` |
 | Email address | `personal.email` |
 | Location | `personal.location` |
-| Resume PDF link | `personal.resumeUrl` |
+| Resume PDF link | `personal.resumeUrl` (see [Updating Your Resume](#updating-your-resume)) |
 | Availability badge text | `personal.availabilityText` |
 | GitHub URL | `socials.github` |
 | LinkedIn URL | `socials.linkedin` |
@@ -123,18 +123,35 @@ In `src/config/portfolio.ts`, add to the `projects` array:
 
 ## Contact Form Setup
 
-The form uses Formspree (free tier available).
+`contact.formEndpoint` in `portfolio.ts` accepts two kinds of values:
 
-1. Sign up at [formspree.io](https://formspree.io)
-2. Create a new form and copy the endpoint URL
-3. Set it in `portfolio.ts`:
-   ```ts
-   contact: {
-     formEndpoint: "https://formspree.io/f/YOUR_ID",
-   }
-   ```
+**Option A — plain email address (zero setup, via [FormSubmit](https://formsubmit.co)):**
+```ts
+contact: {
+  formEndpoint: "you@example.com",
+}
+```
+The form is delivered through FormSubmit's AJAX API. **The first submission triggers a one-time activation email to that address — open it and click "Activate" or messages will not be delivered.**
 
-Leave `formEndpoint` blank to simulate submissions locally (the form shows success without sending).
+**Option B — a form service endpoint URL (e.g. [Formspree](https://formspree.io)):**
+```ts
+contact: {
+  formEndpoint: "https://formspree.io/f/YOUR_ID",
+}
+```
+
+Leave `formEndpoint` blank (`""`) to simulate submissions locally (the form shows success without sending).
+
+---
+
+## Updating Your Resume
+
+The resume PDF is self-hosted from the `public/` folder, so the "Download Resume" / "Preview Resume" buttons never depend on Google Drive sharing permissions.
+
+1. Replace `public/Raghav_Mahajan_Resume.pdf` with your new PDF (keep the same filename, or update `personal.resumeUrl` to match the new one).
+2. `personal.resumeUrl` in `portfolio.ts` points to it as `"/Raghav_Mahajan_Resume.pdf"`.
+
+An external link (e.g. a public Google Drive URL) also works in `resumeUrl`, but if you use Drive, make sure the file's sharing is set to **"Anyone with the link"**.
 
 ---
 

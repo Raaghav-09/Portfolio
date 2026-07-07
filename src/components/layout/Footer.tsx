@@ -46,7 +46,7 @@ export function Footer() {
               <FiTwitter size={16} />
             </SocialIcon>
           )}
-          <SocialIcon href={`mailto:${personal.email}`} label="Email">
+          <SocialIcon href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}`} label="Email">
             <FiMail size={16} />
           </SocialIcon>
         </div>

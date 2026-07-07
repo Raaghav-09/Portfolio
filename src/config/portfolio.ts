@@ -19,7 +19,8 @@ export const portfolio = {
       "Final Year CSE Undergrad @ NIT Raipur. Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
     email: "raghavmahajan.dev@gmail.com",
     location: "Raipur , India",
-    resumeUrl: "https://drive.google.com/file/d/1hVS73iVN5qeGsS4Zc3VPFblTawCA_y1T/view?usp=sharing", // TODO: replace with your real resume link
+    /** Served from /public — replace public/Raghav_Mahajan_Resume.pdf to update. An external URL (e.g. Google Drive) also works. */
+    resumeUrl: "/Raghav_Mahajan_Resume.pdf",
     /** Text inside the availability badge in the Hero section */
     availabilityText: "Available for Full-Time Opportunities",
   },
@@ -67,7 +68,7 @@ export const portfolio = {
   projects: [
     {
       title: "Synapse",
-      description: "Ed-tech Platform",
+      description: "A full-stack ed-tech platform (course marketplace + LMS) with an AI-powered Course Doubt Assistant.",
       techStack: ["Node.js", "Express.js", "React", "MongoDB", "Gemini API"],
       githubUrl: "https://github.com/Raaghav-09/Synapse",
       liveUrl: "", // TODO: previous value ("nimbus.example.com") didn't match this project — add the real deployed URL
@@ -93,8 +94,8 @@ export const portfolio = {
       description:
         "Comprehensive CP & DSA progress tracker for managing topic-wise problem sheets, tracking solved problems, and monitoring learning progress.",
       techStack: ["React", "TypeScript", "Tailwind CSS"],
-      githubUrl: "https://github.com/Raaghav-09/Algozen",
-      liveUrl: "https://algozencore.vercel.app/",
+      githubUrl: "https://github.com/Raaghav-09/PrepForge",
+      liveUrl: "https://prep-forge-zeta.vercel.app/",
     },
   ],
 
@@ -123,9 +124,11 @@ export const portfolio = {
   },
 
   // ── Contact Form ─────────────────────────────────────────
-  // Get a free endpoint at https://formspree.io — leave blank to simulate submissions in dev.
+  // Accepts either a plain email address (delivered via https://formsubmit.co — the first
+  // submission sends you an activation email you must confirm once) or a full endpoint URL
+  // such as https://formspree.io/f/xxxxxxx. Leave blank to simulate submissions in dev.
   contact: {
-    formEndpoint: "raghavmahajan.dev@gmail.com", // TODO: previous value was a plain email address, not a Formspree endpoint — add your https://formspree.io/f/xxxxxxx URL here
+    formEndpoint: "raghavmahajan.dev@gmail.com",
   },
 
   // ── Navigation ────────────────────────────────────────────
@@ -143,7 +146,7 @@ export const portfolio = {
     title: "Raghav Mahajan — Portfolio",
     description:
       "Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
-    siteUrl: "https://drive.google.com/file/d/1hVS73iVN5qeGsS4Zc3VPFblTawCA_y1T/view?usp=sharing",
+    siteUrl: "", // TODO: set to your deployed site URL (e.g. https://yourname.vercel.app) — this is site metadata, not the resume link
     /** Path to your Open Graph / social preview image */
     ogImage: "",
   },
