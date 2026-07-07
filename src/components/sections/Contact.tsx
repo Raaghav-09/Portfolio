@@ -19,6 +19,8 @@ interface ContactItem {
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Gmail-compose link prefilled with the visitor's message, offered when delivery fails
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   const { personal, socials, contact, sections } = portfolio;
 
   // A plain email address in the config is delivered through FormSubmit's AJAX API;
@@ -74,12 +76,24 @@ export function Contact() {
           body: data,
         });
         if (!res.ok) throw new Error("Failed");
+        // FormSubmit reports failures (e.g. a form pending activation) with HTTP 200
+        // and success:"false" in the body — surface those as errors, not fake successes.
+        const json = await res.json().catch(() => null);
+        if (json && String(json.success) === "false") {
+          console.warn("Form delivery failed:", json.message);
+          throw new Error(json.message || "Failed");
+        }
       } else {
         await new Promise((r) => setTimeout(r, 900));
       }
       setStatus("success");
       form.reset();
     } catch {
+      const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+      const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
+      setFallbackUrl(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}&su=${subject}&body=${body}`
+      );
       setStatus("error");
     }
   }
@@ -201,7 +215,16 @@ export function Contact() {
               )}
               {status === "error" && (
                 <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
-                  Something went wrong. Please try again or email me directly.
+                  Something went wrong. Please try again or{" "}
+                  <a
+                    href={fallbackUrl ?? `https://mail.google.com/mail/?view=cm&fs=1&to=${personal.email}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-accent"
+                  >
+                    email me directly
+                  </a>
+                  {" "}— your message is pre-filled.
                 </p>
               )}
             </div>
