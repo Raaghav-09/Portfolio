@@ -19,7 +19,7 @@ export const portfolio = {
       "Final Year CSE Undergrad @ NIT Raipur. Building scalable systems, solving complex problems, and crafting exceptional digital experiences.",
     email: "raghavmahajan.dev@gmail.com",
     location: "Raipur , India",
-    resumeUrl: "https://example.com/resume.pdf", // TODO: replace with your real resume link
+    resumeUrl: "https://drive.google.com/file/d/1hVS73iVN5qeGsS4Zc3VPFblTawCA_y1T/view?usp=sharing", // TODO: replace with your real resume link
     /** Text inside the availability badge in the Hero section */
     availabilityText: "Available for Full-Time Opportunities",
   },
@@ -125,7 +125,7 @@ export const portfolio = {
   // ── Contact Form ─────────────────────────────────────────
   // Get a free endpoint at https://formspree.io — leave blank to simulate submissions in dev.
   contact: {
-    formEndpoint: "", // TODO: previous value was a plain email address, not a Formspree endpoint — add your https://formspree.io/f/xxxxxxx URL here
+    formEndpoint: "raghavmahajan.dev@gmail.com", // TODO: previous value was a plain email address, not a Formspree endpoint — add your https://formspree.io/f/xxxxxxx URL here
   },
 
   // ── Navigation ────────────────────────────────────────────
