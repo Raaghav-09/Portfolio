@@ -131,7 +131,10 @@ contact: {
   formEndpoint: "you@example.com",
 }
 ```
-The form is delivered through FormSubmit's AJAX API. **The first submission triggers a one-time activation email to that address — open it and click "Activate" or messages will not be delivered.**
+The form is delivered through FormSubmit's AJAX API. **The first submission triggers a one-time activation email to that address — open it and click "Activate" or messages will not be delivered.** Notes:
+- Activation is per-domain: activating on `localhost` does not cover your deployed domain — the first submission on the live site triggers a fresh activation email.
+- If the activation email doesn't show up, search Gmail for `in:anywhere formsubmit` (it may land in the Updates/Promotions tab), and submit the form again to re-send it.
+- Until the form is activated, submissions show an error with an "email me directly" link that opens Gmail pre-filled with the visitor's message, so no message is silently lost.
 
 **Option B — a form service endpoint URL (e.g. [Formspree](https://formspree.io)):**
 ```ts
